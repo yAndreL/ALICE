@@ -13,8 +13,8 @@
   font: 400 1.05rem/1 var(--fonte-titulo); text-decoration: none; letter-spacing: .02em;
 }
 .nav__logo-m {
-  display: grid; place-items: center; width: 1.6em; height: 1.6em;
-  border-radius: 50%; background: var(--cor-acento); color: var(--cor-tinta);
+  display: grid; place-items: center; min-width: 2.3em; height: 1.6em; padding-inline: .35em;
+  border-radius: 999px; background: var(--cor-acento); color: var(--cor-tinta);
   font-size: .72em; border: 2px solid var(--cor-tinta);
 }
 .nav__links { display: flex; gap: .7rem; }

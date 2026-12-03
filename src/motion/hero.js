@@ -57,7 +57,7 @@ export function entradaHero() {
     if (!el) return
     tl.to(el, { x: 0, y: 0, rotation: 0, duration: de.duration, ease: de.ease }, peca === 'bolo' ? 0.25 : 0.45 + i * 0.08)
   })
-  tl.to(estalos, { scale: 1, rotation: 0, duration: 0.6, ease: 'back.out(3)', stagger: 0.12 }, 1.0)
+  tl.to(estalos, { scale: 1, rotation: (i, el) => +(el.dataset.giro || 0), duration: 0.6, ease: 'back.out(3)', stagger: 0.12 }, 1.0)
   return tl
 }
 

@@ -3,6 +3,7 @@
  * e o nome gigante sobe pelo pé da página.
  */
 import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
 export function iniciarFecho({ reduzido = false } = {}) {
   const fecho = document.getElementById('fecho')
@@ -16,7 +17,7 @@ export function iniciarFecho({ reduzido = false } = {}) {
     { clipPath: 'inset(0% 0% 100% 0%)', y: -30 },
     { clipPath: 'inset(0% 0% 0% 0%)', y: 0, ease: 'none', scrollTrigger: { trigger: grade, start: 'top 75%', end: 'center 50%', scrub: 0.6 } })
   gsap.from(fecho.querySelector('.fecho__gigante'), {
-    yPercent: 70, ease: 'none',
-    scrollTrigger: { trigger: fecho.querySelector('.fecho__gigante'), start: 'top bottom', end: 'bottom bottom', scrub: true },
+    yPercent: 45, ease: 'none',
+    scrollTrigger: { start: () => ScrollTrigger.maxScroll(window) - window.innerHeight * 0.6, end: 'max', scrub: true, invalidateOnRefresh: true },
   })
 }
