@@ -1,25 +1,24 @@
-/** fresco.js — o selo "Fresquinho!" que segue o cursor sobre as fotos ([data-fresco]). Só com mouse. */
+/**
+ * fresco.js — sobre as fotos ([data-fresco]) o cursor some (CSS) e o selo "Fresquinho!"
+ * fica centrado na ponta do mouse, sem atraso, como se fosse o cursor. Só com mouse.
+ */
 import gsap from 'gsap'
 
 export function iniciarFresco() {
   const selo = document.getElementById('fresco')
   if (!selo || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return
-  const x = gsap.quickTo(selo, 'x', { duration: 0.12, ease: 'power3.out' })
-  const y = gsap.quickTo(selo, 'y', { duration: 0.12, ease: 'power3.out' })
-  let primeiro = true
+  const x = gsap.quickSetter(selo, 'x', 'px')
+  const y = gsap.quickSetter(selo, 'y', 'px')
+  let cx = -1, cy = -1
+  const conferir = (alvo) => selo.classList.toggle('visivel', !!alvo?.closest?.('[data-fresco]'))
+
   window.addEventListener('pointermove', (e) => {
     if (e.pointerType !== 'mouse') return
-    // o centro do selo fica logo abaixo e à direita da ponta do cursor
-    const px = e.clientX + 44, py = e.clientY + 44
-    if (primeiro) { gsap.set(selo, { x: px, y: py }); primeiro = false }
-    x(px); y(py)
-    selo.classList.toggle('visivel', !!e.target.closest?.('[data-fresco]'))
+    cx = e.clientX; cy = e.clientY
+    x(cx); y(cy)
+    conferir(e.target)
   }, { passive: true })
-  let cx = -1, cy = -1
-  window.addEventListener('pointermove', (e) => { cx = e.clientX; cy = e.clientY }, { passive: true })
-  window.addEventListener('scroll', () => {
-    if (cx < 0) return
-    selo.classList.toggle('visivel', !!document.elementFromPoint(cx, cy)?.closest('[data-fresco]'))
-  }, { passive: true })
+  // ao rolar sem mexer o mouse, o que está embaixo do cursor muda
+  window.addEventListener('scroll', () => { if (cx >= 0) conferir(document.elementFromPoint(cx, cy)) }, { passive: true })
   document.addEventListener('pointerleave', () => selo.classList.remove('visivel'))
 }

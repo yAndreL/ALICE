@@ -1,5 +1,15 @@
-.fresco { position: fixed; left: 0; top: 0; z-index: 60; pointer-events: none; opacity: 0; transition: opacity .18s; }
+/* Sobre as fotos ([data-fresco]) o cursor some e o selo "Fresquinho!" vira o cursor. Só com mouse. */
+.fresco { position: fixed; left: 0; top: 0; z-index: 60; pointer-events: none; opacity: 0; transition: opacity .12s; will-change: transform; }
 .fresco.visivel { opacity: 1; }
+.fresco span {
+  display: grid; place-items: center; width: 92px; aspect-ratio: 1; margin: -46px 0 0 -46px;
+  border-radius: 50%; background: var(--cor-destaque); color: var(--cor-tinta); border: var(--borda);
+  font: 400 .66rem/1 var(--fonte-titulo); text-align: center; rotate: -12deg;
+  scale: .5; transition: scale .2s var(--ease-mola);
+  box-shadow: 3px 3px 0 var(--cor-tinta);
+}
 .fresco.visivel span { scale: 1; }
-.fresco span { display: grid; place-items: center; width: 150px; aspect-ratio: 1; margin: -75px 0 0 -75px; border-radius: 50%; background: var(--cor-destaque); color: var(--cor-tinta); border: var(--borda); font: 400 .9rem/1 var(--fonte-titulo); text-align: center; rotate: -12deg; scale: .4; transition: scale .25s var(--ease-mola); box-shadow: 4px 4px 0 var(--cor-tinta); }
+@media (hover: hover) and (pointer: fine) {
+  [data-fresco], [data-fresco] * { cursor: none; }
+}
 @media (hover: none), (pointer: coarse) { .fresco { display: none; } }
