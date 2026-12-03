@@ -1,6 +1,6 @@
 # Le Château Confeitaria — site
 
-Landing page da **Le Château Confeitaria** (Balneário Camboriú e Itajaí, anexo ao Hospital Unimed), com os doces feitos pela confeiteira **Alice Mota**. Instagram (link atual): [@merenguecafe_](https://www.instagram.com/merenguecafe_/) · WhatsApp (47) 99286-0093.
+Landing page da **Le Château Confeitaria** (Balneário Camboriú e Itajaí), com os doces feitos pela confeiteira **Alice Mota**. Instagram: [@lechateaubc](https://www.instagram.com/lechateaubc/) · WhatsApp (47) 9617-9588.
 
 Cartaz retrô e saturado com doce de verdade por cima: abertura com um brigadeiro que se monta, nome gigante "LE CHÂTEAU" com os brigadeiros na frente e granulado caindo, faixas correndo, o dia da confeitaria contado em horas, a vitrine correndo de lado, o cardápio em cards, o mural de polaroids e a comanda que imprime no rodapé.
 
@@ -41,5 +41,4 @@ Vite 8 sem framework (HTML, CSS e JS puros), GSAP 3.15 + ScrollTrigger, Lenis 1.
 - **Selo "Especialidade"** no brigadeiro.
 - **Mural**: mostra fotos da vitrine; fotos de clientes só com autorização.
 - **Panorama**: com uma foto larga (3 × 1) da loja, dá para trocar a fileira de fotos por ela.
-- **Instagram**: o link ainda aponta para @merenguecafe_; troque em `src/sections/fecho.html` se o perfil mudar de nome.
 - **Xícara e garfos do topo** são ilustrações; podem virar recortes de fotos de cima, em fundo liso.
