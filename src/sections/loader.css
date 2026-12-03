@@ -1,0 +1,7 @@
+.loader { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: var(--cor-fria); color: var(--cor-papel); will-change: transform; }
+.loader__centro { display: grid; justify-items: center; gap: 1.4rem; }
+.loader__desenho { width: clamp(170px, 30vw, 260px); height: auto; overflow: visible; }
+.loader__desenho [data-passo] { transform-box: fill-box; transform-origin: 50% 100%; }
+.loader__legenda { font: 400 clamp(1.1rem, .9rem + 1vw, 1.7rem)/1.1 var(--fonte-titulo); text-shadow: 0.055em 0.055em 0 var(--cor-tinta); min-height: 1.2em; text-align: center; }
+.loader__onda { position: absolute; left: 0; top: 100%; width: 100%; height: clamp(50px, 9vw, 120px); display: block; margin-top: -1px; }
+.reduzido .loader__desenho [data-passo] { opacity: 1; }

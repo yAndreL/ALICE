@@ -1,0 +1,27 @@
+.mural { position: relative; z-index: 1; background: var(--cor-quente); color: var(--cor-tinta); padding: clamp(5rem, 10vw, 8rem) var(--margem) clamp(6rem, 12vw, 10rem); overflow: clip; }
+.mural__topo { display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; flex-wrap: wrap; margin-bottom: clamp(2rem, 5vw, 4rem); }
+.mural__titulo { font-size: clamp(3rem, 10vw, 9rem); color: var(--cor-papel); }
+.mural__sub { max-width: 30ch; font-weight: 500; font-size: 1.05rem; }
+.mural__parede { position: relative; height: clamp(620px, 62vw, 900px); }
+.polaroid {
+  position: absolute; width: clamp(190px, 21vw, 300px); padding: .8rem .8rem 1rem;
+  background: #fffdf8; border: 2px solid rgba(36,20,15,.15); border-radius: 6px;
+  box-shadow: 8px 10px 0 color-mix(in srgb, var(--cor-tinta) 30%, transparent);
+  touch-action: auto; user-select: none;
+}
+.polaroid img { width: 100%; aspect-ratio: 1; object-fit: cover; filter: saturate(1.05) contrast(1.03); pointer-events: none; }
+.polaroid figcaption { margin-top: .7rem; font: 700 1rem/1.25 var(--fonte-texto); }
+.polaroid small { display: block; margin-top: .2rem; font-weight: 500; font-size: .8rem; opacity: .65; }
+.polaroid:nth-child(1) { left: 2%; top: 4%; }
+.polaroid:nth-child(2) { left: 25%; top: 16%; }
+.polaroid:nth-child(3) { left: 50%; top: 2%; }
+.polaroid:nth-child(4) { left: 74%; top: 14%; }
+.polaroid:nth-child(5) { left: 14%; top: 52%; }
+.polaroid:nth-child(6) { left: 58%; top: 50%; }
+@media (hover: hover) and (pointer: fine) { .polaroid { cursor: grab; } .polaroid.segurando { cursor: grabbing; } }
+@media (max-width: 760px) {
+  .mural__parede { height: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem .8rem; }
+  .polaroid { position: relative; inset: auto !important; width: auto; padding: .5rem .5rem .7rem; }
+  .polaroid:nth-child(even) { margin-top: 2.4rem; }
+  .polaroid figcaption { font-size: .85rem; }
+}

@@ -1,0 +1,11 @@
+.faixas { position: relative; z-index: 8; height: clamp(150px, 20vw, 260px); margin-top: clamp(-120px, -9vw, -60px); margin-bottom: clamp(-120px, -9vw, -60px); pointer-events: none; }
+.faixa { position: absolute; left: -10vw; right: -10vw; overflow: hidden; border-block: var(--borda); padding-block: .55rem; }
+.faixa--escura { background: var(--cor-tinta); color: var(--cor-papel); rotate: -4deg; top: 18%; z-index: 2; }
+.faixa--creme { background: var(--cor-papel); color: var(--cor-tinta); rotate: 3deg; top: 40%; z-index: 1; }
+.faixa__trilho { display: flex; width: max-content; will-change: transform; }
+.faixa__item {
+  display: flex; align-items: center; gap: .6em; padding-inline: .9em;
+  font: 400 clamp(1.2rem, 1rem + 1.4vw, 2.3rem)/1 var(--fonte-titulo); white-space: nowrap;
+}
+.faixa__item img { width: 1.6em; height: 1.6em; border-radius: 50%; object-fit: cover; border: 3px solid currentColor; }
+.faixa__item::after { content: '•'; margin-left: .5em; opacity: .5; }

@@ -1,0 +1,36 @@
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: clamp(.7rem, 1.6vw, 1.2rem) var(--margem);
+  pointer-events: none;
+}
+.nav > * { pointer-events: auto; }
+.nav__logo {
+  display: inline-flex; align-items: center; gap: .55em;
+  padding: .5em 1em; min-height: 44px;
+  background: var(--cor-hero); color: var(--cor-papel);
+  border: var(--borda); border-radius: 999px; box-shadow: 4px 4px 0 var(--cor-tinta);
+  font: 400 1.05rem/1 var(--fonte-titulo); text-decoration: none; letter-spacing: .02em;
+}
+.nav__logo-m {
+  display: grid; place-items: center; width: 1.6em; height: 1.6em;
+  border-radius: 50%; background: var(--cor-acento); color: var(--cor-tinta);
+  font-size: .72em; border: 2px solid var(--cor-tinta);
+}
+.nav__links { display: flex; gap: .7rem; }
+.pilula--creme { background: var(--cor-papel); color: var(--cor-tinta); box-shadow: 3px 3px 0 var(--cor-tinta); padding: .6em 1.15em; }
+.nav__links .pilula:nth-child(1) { rotate: -4deg; }
+.nav__links .pilula:nth-child(2) { rotate: 3deg; }
+.nav__links .pilula:nth-child(3) { rotate: -2deg; }
+@media (hover: hover) {
+  .nav__links .pilula:hover { rotate: 0deg; scale: 1.07; }
+}
+.nav__links .pilula { transition: rotate .25s var(--ease-mola), scale .25s var(--ease-mola); }
+/* Enquanto a hora escura está atrás da nav, o botão escuro ganha borda creme */
+body[data-nav-contraste] .nav__cta { border-color: var(--cor-papel); }
+
+@media (max-width: 760px) {
+  .nav__links { display: none; }
+  .nav__logo { font-size: .95rem; }
+  .nav__cta { padding: .6em 1.1em; }
+}

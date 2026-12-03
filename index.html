@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Merengue Confeitaria · Balneário Camboriú e Itajaí</title>
+    <meta name="description" content="Confeitaria e café da Alice Mota em Balneário Camboriú e Itajaí (anexo ao Hospital Unimed). Brigadeiro enrolado à mão, bolos, brownie e encomendas pelo WhatsApp." />
+    <meta name="theme-color" content="#B8645A" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Paleta (?tema=) e fundo da abertura antes de qualquer arquivo -->
+    <script>
+      (function () {
+        var q = new URLSearchParams(location.search)
+        var t = q.get('tema')
+        var temas = { matcha: '#2F4A2A', rosa: '#5B2340' }
+        var d = document.documentElement
+        if (t && temas[t]) d.dataset.tema = t
+        if (q.has('pronto')) d.classList.add('pronto')
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('reduzido')
+        d.style.background = (t && temas[t]) || '#4A2A1E'
+      })()
+    </script>
+
+    <!-- Estilo crítico: a abertura nasce montada só no primeiro passo -->
+    <style>
+      html { background: #4A2A1E; }
+      .loader { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: var(--cor-fria, #4A2A1E); color: #FBF1E6; }
+      .loader [data-passo] { opacity: 0; }
+      .loader__legenda span { display: none; }
+      .loader__legenda span:first-child { display: inline; }
+      .pronto .loader { display: none; }
+      body { margin: 0; }
+    </style>
+
+    <link rel="stylesheet" href="/src/styles/site.css" />
+  </head>
+  <body>
+    <!-- @secao loader -->
+    <!-- @secao nav -->
+    <main id="topo">
+      <!-- @secao hero -->
+      <!-- @secao faixas -->
+      <!-- @secao dia -->
+      <!-- @secao panorama -->
+      <!-- @secao cardapio -->
+      <!-- @secao mural -->
+      <!-- @secao fecho -->
+    </main>
+    <!-- @secao fresco -->
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

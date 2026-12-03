@@ -1,0 +1,45 @@
+.dia { position: relative; z-index: 1; }
+.dia__palco {
+  position: relative; height: 100svh; overflow: hidden;
+  background: var(--cor-fria); color: var(--cor-papel);
+  --dia-texto: var(--cor-papel);
+}
+.dia__horas { position: absolute; inset: 0; }
+.hora {
+  position: absolute; inset: 0;
+  display: grid; grid-template-columns: 1.05fr 1fr; align-items: center; gap: 2rem;
+  padding: 6rem var(--margem) 7rem;
+  color: var(--dia-texto);
+  visibility: hidden;
+}
+.hora.ativa { visibility: visible; }
+.hora__num { font-size: clamp(5.5rem, 17vw, 17rem); color: inherit; grid-column: 1; align-self: end; }
+.hora__texto { grid-column: 1; align-self: start; max-width: 30rem; }
+.hora__titulo { font: 400 clamp(1.6rem, 1.2rem + 1.6vw, 2.8rem)/1.05 var(--fonte-titulo); margin-bottom: .6rem; }
+.hora__texto p { font-size: clamp(1rem, .95rem + .3vw, 1.2rem); font-weight: 500; }
+.hora__fotos { grid-column: 2; grid-row: 1 / span 2; position: relative; height: min(62vh, 560px); }
+.hora__fotos img {
+  position: absolute; width: min(44%, 280px); aspect-ratio: 3 / 4; object-fit: cover;
+  border: 6px solid var(--cor-papel); border-radius: var(--raio-card);
+  box-shadow: 10px 12px 0 color-mix(in srgb, var(--cor-tinta) 40%, transparent);
+}
+.hora__fotos img:first-child { left: 8%; top: 4%; rotate: -6deg; }
+.hora__fotos img:last-child { right: 6%; bottom: 2%; rotate: 5deg; }
+.hora { grid-template-rows: auto auto; align-content: center; }
+
+.dia__pilulas { position: absolute; left: 0; right: 0; bottom: clamp(1.2rem, 3vh, 2.2rem); display: flex; justify-content: center; gap: .6rem; z-index: 3; }
+.dia__pilula {
+  min-width: 64px; min-height: 44px; padding: .5em 1em;
+  border: 2.5px solid var(--dia-texto); border-radius: 999px; background: transparent; color: var(--dia-texto);
+  font: 700 1rem/1 var(--fonte-texto); cursor: pointer; transition: background-color .3s, color .3s, border-color .3s;
+}
+.dia__pilula[aria-current='true'] { background: var(--dia-texto); color: var(--dia-fundo, var(--cor-fria)); }
+
+@media (max-width: 760px) {
+  .hora { grid-template-columns: 1fr; grid-template-rows: auto auto 1fr; align-content: start; gap: .8rem; padding: 5.2rem var(--margem) 6rem; }
+  .hora__num { font-size: 25vw; align-self: start; }
+  .hora__fotos { grid-column: 1; grid-row: auto; height: auto; min-height: 0; align-self: stretch; }
+  .hora__fotos img { width: 46%; max-height: 100%; }
+  .hora__fotos img:first-child { left: 2%; top: 0; }
+  .hora__fotos img:last-child { right: 2%; bottom: auto; top: 12%; }
+}
