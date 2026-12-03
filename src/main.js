@@ -58,6 +58,8 @@ async function iniciar() {
 
   document.body.classList.remove('travado')
   lenis.start()
+  const ancora = location.hash && document.querySelector(decodeURIComponent(location.hash))
+  if (ancora) { ScrollTrigger.refresh(); lenis.scrollTo(ancora, { immediate: true, force: true }) }
   if (!pronto && !reduzido) entradaHero()
 
   let espera
