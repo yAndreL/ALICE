@@ -28,18 +28,19 @@
 }
 .hero__letras { display: inline-flex; }
 .hero__letras > span { display: inline-block; will-change: transform; }
+.hero__letras > .espaco { width: .3em; }
 
 /* Recortes */
 .hero__recortes { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
 .recorte { position: absolute; will-change: transform; }
 .recorte__in { transform-origin: 50% 50%; }
 .recorte img { width: 100%; height: auto; user-select: none; -webkit-user-drag: none; filter: drop-shadow(14px 18px 0 color-mix(in srgb, var(--cor-tinta) 32%, transparent)); transition: scale .22s var(--ease-mola), filter .22s ease; }
-.recorte--bolo { width: clamp(300px, 36vw, 620px); left: 50%; top: 34%; margin-left: calc(clamp(300px, 36vw, 620px) / -2); z-index: 2; }
-.recorte--bolo .recorte__in { rotate: -7deg; }
+.recorte--bolo { width: clamp(300px, 36vw, 620px); left: 50%; top: 29%; margin-left: calc(clamp(300px, 36vw, 620px) / -2); z-index: 2; }
+.recorte--bolo img { rotate: -7deg; }
 .recorte--garfo-dir { width: clamp(70px, 7vw, 120px); right: 7vw; top: 22%; z-index: 3; }
-.recorte--garfo-dir .recorte__in { rotate: -14deg; }
+.recorte--garfo-dir img { rotate: -14deg; }
 .recorte--garfo-esq { width: clamp(60px, 6vw, 100px); left: 24vw; top: 46%; z-index: 1; }
-.recorte--garfo-esq .recorte__in { rotate: 14deg; }
+.recorte--garfo-esq img { rotate: 14deg; }
 .recorte--garfo-esq img { transform: scaleX(-1); }
 .recorte--xicara { width: clamp(140px, 13vw, 220px); left: 6vw; top: 52%; z-index: 1; }
 .recorte--tortinha { width: clamp(150px, 14vw, 240px); left: calc(50% + clamp(140px, 16vw, 290px)); top: 64%; z-index: 3; }

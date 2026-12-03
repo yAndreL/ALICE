@@ -1,6 +1,6 @@
 .fecho { position: relative; z-index: 1; background: var(--cor-hero); color: var(--cor-papel); overflow: clip; padding-top: 0; }
 .faixa--fecho { position: relative; left: auto; right: auto; margin: 0 -10vw; rotate: -3deg; top: auto; translate: 0 -40%; }
-.fecho__grade { display: grid; grid-template-columns: 1fr minmax(320px, 460px); align-items: center; gap: clamp(2rem, 5vw, 5rem); padding: clamp(3rem, 6vw, 6rem) var(--margem) clamp(4rem, 8vw, 7rem); max-width: 1320px; margin: 0 auto; }
+.fecho__grade { display: grid; grid-template-columns: 1fr minmax(320px, 460px); align-items: center; gap: clamp(2rem, 5vw, 5rem); padding: clamp(3rem, 6vw, 6rem) var(--margem) clamp(2rem, 4vw, 3.5rem); max-width: 1320px; margin: 0 auto; }
 .fecho__prato img { width: min(100%, 620px); margin-inline: auto; filter: drop-shadow(18px 22px 0 color-mix(in srgb, var(--cor-tinta) 30%, transparent)); }
 .comanda { position: relative; color: var(--cor-tinta); filter: drop-shadow(10px 12px 0 color-mix(in srgb, var(--cor-tinta) 40%, transparent)); }
 .comanda__papel {
@@ -23,7 +23,7 @@
 .comanda__botao { width: 100%; }
 .comanda__obrigado { margin-top: 1.2rem; text-align: center; font: 400 1.15rem/1.2 var(--fonte-titulo); }
 .comanda__rodape { margin-top: .5rem; text-align: center; font-size: .8rem; opacity: .7; }
-.fecho__gigante { text-align: center; color: var(--cor-papel); font-size: 18vw; line-height: .78; margin-bottom: -.2em; white-space: nowrap; }
+.fecho__gigante { text-align: center; color: var(--cor-papel); font-size: 14vw; line-height: 1; padding: .12em 0 .18em; white-space: nowrap; }
 @media (max-width: 860px) {
   .fecho__grade { grid-template-columns: 1fr; }
   .fecho__prato img { width: 78%; }
