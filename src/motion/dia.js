@@ -29,7 +29,8 @@ export function iniciarDia(lenis) {
   })
 
   const passo = () => window.innerHeight
-  const st = ScrollTrigger.create({
+  let st = null
+  st = ScrollTrigger.create({
     trigger: palco,
     start: 'top top',
     end: () => `+=${(n - 1) * passo()}`,
@@ -41,7 +42,7 @@ export function iniciarDia(lenis) {
   const posicao = (i) => st.start + i * passo()
 
   function contrasteNav() {
-    const escura = st.isActive && horas[atual]?.dataset.cor === 'tinta'
+    const escura = !!st?.isActive && horas[atual]?.dataset.cor === 'tinta'
     if (escura) document.body.dataset.navContraste = ''
     else delete document.body.dataset.navContraste
   }

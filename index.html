@@ -15,6 +15,7 @@
         var t = q.get('tema')
         var temas = { matcha: '#2F4A2A', rosa: '#5B2340' }
         var d = document.documentElement
+        if ('scrollRestoration' in history) history.scrollRestoration = 'manual'
         if (t && temas[t]) d.dataset.tema = t
         if (q.has('pronto')) d.classList.add('pronto')
         if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('reduzido')

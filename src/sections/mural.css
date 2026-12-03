@@ -9,7 +9,7 @@
   box-shadow: 8px 10px 0 color-mix(in srgb, var(--cor-tinta) 30%, transparent);
   touch-action: auto; user-select: none;
 }
-.polaroid img { width: 100%; aspect-ratio: 1; object-fit: cover; filter: saturate(1.05) contrast(1.03); pointer-events: none; }
+.polaroid img { width: 100%; aspect-ratio: 1; object-fit: cover; filter: saturate(1.05) contrast(1.03); -webkit-user-drag: none; user-select: none; }
 .polaroid figcaption { margin-top: .7rem; font: 700 1rem/1.25 var(--fonte-texto); }
 .polaroid small { display: block; margin-top: .2rem; font-weight: 500; font-size: .8rem; opacity: .65; }
 .polaroid:nth-child(1) { left: 2%; top: 4%; }
