@@ -1,0 +1,4 @@
+.fresco { position: fixed; left: 0; top: 0; z-index: 60; pointer-events: none; opacity: 0; scale: .4; transition: opacity .2s, scale .25s var(--ease-mola); }
+.fresco.visivel { opacity: 1; scale: 1; }
+.fresco span { display: grid; place-items: center; width: 96px; aspect-ratio: 1; margin: -48px 0 0 -48px; border-radius: 50%; background: var(--cor-destaque); color: var(--cor-tinta); border: var(--borda); font: 400 .95rem/1 var(--fonte-titulo); rotate: -12deg; box-shadow: 4px 4px 0 var(--cor-tinta); }
+@media (hover: none), (pointer: coarse) { .fresco { display: none; } }

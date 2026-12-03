@@ -1,0 +1,68 @@
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: clip; }
+
+body {
+  margin: 0;
+  font-family: var(--fonte-texto);
+  font-size: clamp(1rem, .95rem + .25vw, 1.125rem);
+  line-height: 1.5;
+  color: var(--cor-tinta);
+  background: var(--cor-hero);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+body.travado { overflow: hidden; }
+main { overflow-x: clip; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+h1, h2, h3, p, ul, figure { margin: 0; }
+ul { padding: 0; list-style: none; }
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.gigante {
+  font-family: var(--fonte-titulo);
+  font-weight: 400;
+  line-height: .9;
+  letter-spacing: -.01em;
+  text-shadow: var(--sombra-dura);
+}
+
+:focus-visible { outline: 3px solid var(--cor-acento); outline-offset: 3px; border-radius: 6px; }
+
+/* Botões em pílula com sombra dura */
+.botao, .pilula {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; padding: .7em 1.4em;
+  border: var(--borda); border-radius: 999px;
+  font: 700 1rem/1 var(--fonte-texto);
+  text-decoration: none; white-space: nowrap; cursor: pointer;
+  transition: transform .18s var(--ease-mola), box-shadow .18s ease, background-color .3s, border-color .3s;
+}
+.botao { box-shadow: 5px 5px 0 var(--cor-tinta); }
+.botao--escuro { background: var(--cor-tinta); color: var(--cor-papel); box-shadow: 5px 5px 0 color-mix(in srgb, var(--cor-tinta) 45%, transparent); }
+.botao--creme { background: var(--cor-papel); color: var(--cor-tinta); }
+.botao--acento { background: var(--cor-acento); color: var(--cor-tinta); }
+.botao:active { transform: translate(4px, 4px); box-shadow: 1px 1px 0 var(--cor-tinta); }
+.botao:focus-visible, .pilula:focus-visible { outline: 3px solid var(--cor-acento); outline-offset: 4px; border-radius: 999px; }
+
+@media (hover: hover) {
+  .botao:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--cor-tinta); }
+  .botao--escuro:hover { box-shadow: 7px 7px 0 color-mix(in srgb, var(--cor-tinta) 45%, transparent); }
+  .botao:active { transform: translate(4px, 4px); box-shadow: 1px 1px 0 var(--cor-tinta); }
+}
+
+.etiqueta {
+  display: inline-block; padding: .45em .9em;
+  background: var(--cor-fria); color: var(--cor-papel);
+  border: var(--borda); border-radius: 8px;
+  font: 700 clamp(.8rem, .7rem + .4vw, 1.05rem)/1.1 var(--fonte-texto);
+  box-shadow: 4px 4px 0 var(--cor-tinta);
+  white-space: nowrap;
+}
+
+.so-mouse { display: none; }
+@media (hover: hover) and (pointer: fine) { .so-mouse { display: inline; } }

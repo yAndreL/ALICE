@@ -1,0 +1,87 @@
+.hero {
+  position: relative; isolation: isolate;
+  min-height: 100svh; height: max(100svh, 640px);
+  background: var(--cor-hero); color: var(--cor-papel);
+  overflow: clip;
+}
+.granulado { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.granulado--fundo { z-index: 0; }
+.granulado--meio { z-index: 2; }
+.granulado--frente { z-index: 6; }
+
+/* Moldura de cartaz */
+.hero__moldura { position: absolute; inset: 0; z-index: 1; pointer-events: none; font: 500 .72rem/1 var(--fonte-texto); letter-spacing: .14em; text-transform: uppercase; color: color-mix(in srgb, var(--cor-papel) 78%, transparent); }
+.hero__linha { position: absolute; top: 0; bottom: 0; width: 1px; background: color-mix(in srgb, var(--cor-papel) 38%, transparent); }
+.hero__linha--esq { left: 2.2vw; }
+.hero__linha--dir { right: 2.2vw; }
+.hero__leg { position: absolute; writing-mode: vertical-rl; white-space: nowrap; }
+.hero__leg--esq-cima { left: calc(2.2vw - .9rem); top: 6.5rem; transform: rotate(180deg); }
+.hero__leg--esq-baixo { left: calc(2.2vw - .9rem); bottom: 2rem; transform: rotate(180deg); }
+.hero__leg--dir-cima { right: calc(2.2vw - .9rem); top: 6.5rem; }
+.hero__leg--dir-baixo { right: calc(2.2vw - .9rem); bottom: 2rem; }
+
+/* O nome de borda a borda (o tamanho vem do fit.js) */
+.hero__nome {
+  position: absolute; left: 0; right: 0; top: 17%; z-index: 1;
+  text-align: center; color: var(--cor-papel);
+  font-size: 18vw; line-height: .82; white-space: nowrap;
+}
+.hero__letras { display: inline-flex; }
+.hero__letras > span { display: inline-block; will-change: transform; }
+
+/* Recortes */
+.hero__recortes { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+.recorte { position: absolute; will-change: transform; }
+.recorte__in { transform-origin: 50% 50%; }
+.recorte img { width: 100%; height: auto; user-select: none; -webkit-user-drag: none; filter: drop-shadow(14px 18px 0 color-mix(in srgb, var(--cor-tinta) 32%, transparent)); transition: scale .22s var(--ease-mola), filter .22s ease; }
+.recorte--bolo { width: clamp(300px, 36vw, 620px); left: 50%; top: 34%; margin-left: calc(clamp(300px, 36vw, 620px) / -2); z-index: 2; }
+.recorte--bolo .recorte__in { rotate: -7deg; }
+.recorte--garfo-dir { width: clamp(70px, 7vw, 120px); right: 7vw; top: 22%; z-index: 3; }
+.recorte--garfo-dir .recorte__in { rotate: -14deg; }
+.recorte--garfo-esq { width: clamp(60px, 6vw, 100px); left: 24vw; top: 46%; z-index: 1; }
+.recorte--garfo-esq .recorte__in { rotate: 14deg; }
+.recorte--garfo-esq img { transform: scaleX(-1); }
+.recorte--xicara { width: clamp(140px, 13vw, 220px); left: 6vw; top: 52%; z-index: 1; }
+.recorte--tortinha { width: clamp(150px, 14vw, 240px); left: calc(50% + clamp(140px, 16vw, 290px)); top: 64%; z-index: 3; }
+
+[data-arrasta] { pointer-events: auto; touch-action: auto; }
+@media (hover: hover) and (pointer: fine) {
+  [data-arrasta] { cursor: grab; }
+  [data-arrasta]:hover img { scale: 1.04; }
+  [data-arrasta].segurando { cursor: grabbing; }
+  [data-arrasta].segurando img { scale: 1.08; filter: drop-shadow(26px 34px 0 color-mix(in srgb, var(--cor-tinta) 26%, transparent)); }
+}
+
+.hero__etiqueta { position: absolute; z-index: 5; rotate: -6deg; left: 6vw; top: 40%; }
+.hero__selo { position: absolute; z-index: 5; width: clamp(110px, 11vw, 170px); aspect-ratio: 1; right: 7vw; top: 46%; }
+.selo__giro { width: 100%; height: 100%; animation: girar 18s linear infinite; overflow: visible; }
+.selo__giro text { font: 700 15.5px/1 var(--fonte-texto); letter-spacing: .06em; fill: var(--cor-tinta); }
+.selo__meio { position: absolute; inset: 0; display: grid; place-items: center; font: 400 clamp(1.8rem, 3vw, 2.8rem)/1 var(--fonte-titulo); color: var(--cor-papel); text-shadow: var(--sombra-dura); }
+@keyframes girar { to { rotate: 360deg; } }
+
+.hero__pe {
+  position: absolute; z-index: 5; left: var(--margem); right: var(--margem); bottom: calc(clamp(60px, 9vw, 120px) + 1.2rem);
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 2rem;
+}
+.hero__frase { max-width: 30ch; font-weight: 500; font-size: clamp(.95rem, .85rem + .4vw, 1.15rem); line-height: 1.4; }
+.hero__acao { display: flex; align-items: center; gap: 1.2rem; }
+.hero__hoje { display: flex; align-items: center; gap: .55em; font-weight: 700; font-size: .95rem; }
+.ponto { width: .7em; height: .7em; border-radius: 50%; background: var(--cor-acento); box-shadow: 0 0 0 0 var(--cor-acento); animation: pulsar 1.8s ease-out infinite; }
+@keyframes pulsar { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--cor-acento) 80%, transparent); } 100% { box-shadow: 0 0 0 .9em transparent; } }
+
+/* Celular: tudo recomposto em pé */
+@media (max-width: 760px) {
+  .hero { height: max(100svh, 740px); }
+  .hero__moldura { display: none; }
+  .hero__nome { top: 14%; }
+  .recorte--bolo { width: 80vw; margin-left: -40vw; top: 22%; }
+  .recorte--garfo-dir { width: 10vw; right: 3vw; top: 13%; }
+  .recorte--garfo-esq { width: 10vw; left: 3vw; top: 30%; }
+  .recorte--xicara { width: 24vw; left: -5vw; top: 53%; }
+  .recorte--tortinha { width: 34vw; left: auto; right: 0; top: 50%; }
+  .hero__selo { width: 22vw; right: 4vw; top: 38%; left: auto; }
+  .hero__pe { flex-direction: column; align-items: flex-start; gap: 1rem; }
+  .hero__acao { width: 100%; justify-content: space-between; gap: .8rem; flex-wrap: wrap; }
+  .hero__frase { font-size: .95rem; max-width: 34ch; }
+}
+.reduzido .selo__giro, .reduzido .ponto { animation: none; }

@@ -1,0 +1,49 @@
+<section class="hero" id="hero" data-forma="confete" aria-labelledby="hero-titulo">
+  <canvas class="granulado granulado--fundo" data-camada="fundo" aria-hidden="true"></canvas>
+
+  <div class="hero__moldura" aria-hidden="true">
+    <span class="hero__linha hero__linha--esq"></span>
+    <span class="hero__linha hero__linha--dir"></span>
+    <span class="hero__leg hero__leg--esq-cima">01 — 06</span>
+    <span class="hero__leg hero__leg--esq-baixo">Brigadeiro · Bolo · Café</span>
+    <span class="hero__leg hero__leg--dir-cima">Confeitaria e café</span>
+    <span class="hero__leg hero__leg--dir-baixo">Balneário Camboriú · Itajaí</span>
+  </div>
+
+  <h1 class="hero__nome gigante" id="hero-titulo" data-fit="0.95">
+    <span class="sr-only">Merengue Confeitaria</span>
+    <span class="hero__letras" aria-hidden="true"><span>M</span><span>E</span><span>R</span><span>E</span><span>N</span><span>G</span><span>U</span><span>E</span></span>
+  </h1>
+
+  <canvas class="granulado granulado--meio" data-camada="meio" aria-hidden="true"></canvas>
+
+  <!-- Cada recorte é uma linha na tabela do hero.js (entrada e parallax). Tirar um recorte = apagar o bloco. -->
+  <div class="hero__recortes">
+    <div class="recorte recorte--xicara" data-peca="xicara"><div class="recorte__in"><img src="/img/ilustra/xicara.svg" alt="" width="400" height="400" draggable="false" /></div></div>
+    <div class="recorte recorte--garfo-esq" data-peca="garfo-esq" data-arrasta><div class="recorte__in"><img src="/img/ilustra/garfo.svg" alt="" width="120" height="600" draggable="false" /></div></div>
+    <div class="recorte recorte--bolo" data-peca="bolo"><div class="recorte__in"><img src="/img/recortes/brigadeiros.webp" alt="Cinco brigadeiros no granulado de chocolate" width="648" height="507" draggable="false" fetchpriority="high" /></div></div>
+    <div class="recorte recorte--tortinha" data-peca="tortinha"><div class="recorte__in"><img src="/img/recortes/tortinha.webp" alt="Tortinha de chocolate com morango" width="754" height="611" draggable="false" /></div></div>
+    <div class="recorte recorte--garfo-dir" data-peca="garfo-dir" data-arrasta><div class="recorte__in"><img src="/img/ilustra/garfo.svg" alt="" width="120" height="600" draggable="false" /></div></div>
+  </div>
+
+  <canvas class="granulado granulado--frente" data-camada="frente" aria-hidden="true"></canvas>
+
+  <p class="etiqueta hero__etiqueta" data-estala>Brigadeiro da Alice</p>
+
+  <div class="selo hero__selo" data-estala aria-hidden="true">
+    <svg viewBox="0 0 200 200" class="selo__giro">
+      <defs><path id="selo-circulo" d="M100 100 m-74 0 a74 74 0 1 1 148 0 a74 74 0 1 1 -148 0"/></defs>
+      <circle cx="100" cy="100" r="96" fill="var(--cor-acento)" stroke="var(--cor-tinta)" stroke-width="5"/>
+      <text><textPath href="#selo-circulo" textLength="462">ENCOMENDAS PELO WHATSAPP • CAFÉ PASSADO NA HORA •</textPath></text>
+    </svg>
+    <span class="selo__meio">M</span>
+  </div>
+
+  <div class="hero__pe">
+    <p class="hero__frase">Brigadeiro enrolado à mão, bolo saindo do forno e café passado na hora, em Balneário Camboriú e em Itajaí.</p>
+    <div class="hero__acao">
+      <p class="hero__hoje"><span class="ponto" aria-hidden="true"></span> Hoje: horário a confirmar</p>
+      <a class="botao botao--creme" href="https://wa.me/5547992860093?text=Ol%C3%A1%2C%20Merengue!%20Quero%20fazer%20um%20pedido." target="_blank" rel="noopener">Pedir pelo WhatsApp</a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,39 @@
+/* Cores em papéis, nunca pelo nome. A paleta inteira troca aqui. */
+:root {
+  --cor-hero: #B8645A;      /* rosé (do logo): hero e fecho */
+  --cor-papel: #FBF1E6;     /* merengue: texto sobre cor, papel */
+  --cor-tinta: #24140F;     /* chocolate amargo: sombra dura, texto, botão */
+  --cor-fria: #4A2A1E;      /* cacau: abertura, cardápio, 07h, etiqueta */
+  --cor-quente: #E3A15A;    /* doce de leite: mural, palavras gigantes */
+  --cor-acento: #A8C07A;    /* pistache: selo, foco, 15h */
+  --cor-destaque: #FFD966;  /* creme de confeiteiro: selo "Fresquinho!" */
+
+  --fonte-titulo: 'Dela Gothic One', 'Arial Black', system-ui, sans-serif;
+  --fonte-texto: 'Zen Kaku Gothic New', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --sombra-dura: 0.055em 0.055em 0 var(--cor-tinta);
+  --borda: 2.5px solid var(--cor-tinta);
+  --raio-card: 22px;
+  --margem: clamp(1.1rem, 4vw, 3.5rem);
+  --ease-mola: cubic-bezier(.34, 1.56, .64, 1);
+}
+
+:root[data-tema='matcha'] {
+  --cor-hero: #4E7A3A;
+  --cor-papel: #F4F1E1;
+  --cor-tinta: #17200F;
+  --cor-fria: #2F4A2A;
+  --cor-quente: #D9B44A;
+  --cor-acento: #E58FA0;
+  --cor-destaque: #FFE98A;
+}
+
+:root[data-tema='rosa'] {
+  --cor-hero: #E0658F;
+  --cor-papel: #FFF1F4;
+  --cor-tinta: #2A0F1C;
+  --cor-fria: #5B2340;
+  --cor-quente: #FF9E7A;
+  --cor-acento: #8FD3C1;
+  --cor-destaque: #FFE14A;
+}
