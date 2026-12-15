@@ -1,8 +1,8 @@
-# MonCherie Confeitaria — site
+# Mon Chérie Confeitaria — site
 
-Landing page da **MonCherie Confeitaria** (Balneário Camboriú e Itajaí), com os doces feitos pela confeiteira **Alice Mota**. Instagram: [@lechateaubc](https://www.instagram.com/lechateaubc/) · WhatsApp (47) 9617-9588.
+Landing page da **Mon Chérie Confeitaria** (Balneário Camboriú e Itajaí), com os doces feitos pela confeiteira **Alice Mota**. Instagram: [@lechateaubc](https://www.instagram.com/lechateaubc/) · WhatsApp (47) 9617-9588.
 
-Cartaz retrô e saturado com doce de verdade por cima: abertura com um brigadeiro que se monta, nome gigante "MONCHERIE" com os brigadeiros na frente e granulado caindo, faixas correndo, o dia da confeitaria contado em horas, a vitrine correndo de lado, o cardápio em cards, o mural de polaroids e a comanda que imprime no rodapé.
+Cartaz retrô e saturado com doce de verdade por cima: abertura com um brigadeiro que se monta, nome gigante "MON CHÉRIE" com os brigadeiros na frente e granulado caindo, faixas correndo, o dia da confeitaria contado em horas, a vitrine correndo de lado, o cardápio em cards, o mural de polaroids e a comanda que imprime no rodapé.
 
 ## Rodar
 
