@@ -30,7 +30,7 @@ const carregar = (img) => (img.complete && img.naturalWidth ? Promise.resolve() 
 async function iniciar() {
   window.scrollTo(0, 0)
   await Promise.all([
-    document.fonts.load('400 100px "Dela Gothic One"', 'MONCHERIE'),
+    document.fonts.load('400 100px "Dela Gothic One"', 'MON CHÉRIE'),
     document.fonts.load('700 16px "Zen Kaku Gothic New"'),
   ]).catch(() => {})
   await document.fonts.ready
